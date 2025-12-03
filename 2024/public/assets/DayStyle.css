@@ -1,0 +1,121 @@
+body {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    --page-padding: 20px;
+}
+
+.wrapper {
+    max-width: initial;
+    padding: 0;
+    margin: 0;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    max-width: initial;
+    width: calc(100vw - 2*var(--page-padding));
+    height: calc(100vh - 2*var(--page-padding));
+    margin: 0 auto;
+    padding: var(--page-padding);
+}
+
+section > div, section #title {
+    margin: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+#controls {
+    text-align: center;
+}
+
+#controls button {
+    margin: 0 0.2em;
+    padding: 0.2em;
+    width: 6em;
+}
+
+#controls button.busy {
+    color: #000;
+}
+
+#dayContainer {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.dayCell {
+    flex: 1;
+    overflow: auto;
+    /*min-height: min-content;*/
+    border: 1px solid #ccc;
+}
+
+.dayCell:not(:first-child) {
+    margin-left: 1em;
+}
+
+@media screen and (max-width: 900px) {
+    #dayContainer {
+        flex-direction: column;
+    }
+
+    .dayCell:not(:first-child) {
+        margin-left: 0;
+        margin-top: 1em;
+    }
+}
+
+#log {
+    min-width: 35%;
+    min-height: 35%;
+    overflow-y: scroll;
+    background-color: #0a0a0a;
+    font-family: Courier New, Courier, monospace;
+    padding: 0.2em;
+    white-space: pre-wrap;
+    --red: #f99;
+    --green: #9fa;
+    --blue: #6da6ee;
+    --yellow: #d5d21a;
+}
+
+#log p {
+    min-height: 1em;
+    margin-bottom: 0.1em;
+}
+
+#log .error {
+    color: var(--red);
+    margin: 0.5em 0;
+}
+
+#log .message {
+    color: var(--green);
+    margin: 0.5em 0;
+}
+
+#dayBody {
+    min-width: 55%;
+    min-height: 55%;
+    padding: 0.2em;
+}
+
+#dayBody.noClient {
+    display: none;
+}
+
+.stepButton:enabled {
+    background-color: #f28686;
+}
+
+#footer {
+    display: flex;
+}
+
+#navBar {
+    flex: 1;
+}

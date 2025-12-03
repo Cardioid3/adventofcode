@@ -1,0 +1,30 @@
+<html lang="en">
+<head>
+    <%- include('head'); %>
+    <title>Advent of Code 2024</title>
+</head>
+<body>
+    <div class="wrapper">
+        <section>
+            <div id="title">
+                <h1><a href="https://adventofcode.com/2024">
+                    Advent of Code 2024
+                </a></h1>
+            </div>
+
+            <ul id="indexDayList">
+                <% days.forEach(function(day) { %>
+                <li>
+                    <a href="/<%= day.number %>">
+                        Day <%= day.number %>: <%= day.name %>
+                    </a>
+                </li>
+                <% }); %>
+            </ul>
+
+            <hr />
+            <%- include('logo'); %>
+        </section>
+    </div>
+</body>
+</html>

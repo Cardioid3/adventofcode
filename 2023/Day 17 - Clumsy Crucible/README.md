@@ -1,0 +1,6 @@
+# [Day 17 - Clumsy Crucible](https://adventofcode.com/2023/day/17)
+The inevitable pathfinding problem. Having prior experience with the [A\* algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) from a work project makes it my go-to for a lot of AOC puzzles, for better or worse (I've been prone to shoehorning it into basically any optimisation problem in previous years). It works fine here, though.
+
+Script versions:
+* v0: For every iteration of A\*, move one step in any allowed direction, keeping track of how many moves in a row go the same direction. This script worked fine for getting the answer (completing both parts in about a minute), but I had some ideas for optimisations and was curious how much they would improve the runtime.
+* final: For every iteration of A\*, turn either direction and go straight ahead any possible amount of spaces (1&ndash;3 for Part 1, 4&ndash;10 for Part 2), adding all of these options to the open list in one go. This made it easier to improve the check for equivalent paths, so that redundant ones can be ruled out earlier. This version takes a second or two to run.

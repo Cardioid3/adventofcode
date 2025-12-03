@@ -1,0 +1,10 @@
+node_modules
+package-lock.json
+
+# Compiled/copied js files
+public/day*/
+**/*.js.map
+/*.js
+modules/*.js
+Day[0-9].js
+Day[1-2][0-9].js

@@ -1,0 +1,14 @@
+#dayBody {
+    position: relative;
+}
+
+#networkContainer {
+    width: 100%;
+    height: 100%;
+}
+
+#networkCredit {
+    position: absolute;
+    top: 0.5em;
+    left: 0.5em;
+}

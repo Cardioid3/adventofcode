@@ -1,0 +1,94 @@
+// Rock r hits hailstone 1 at t1, hailstone 2 at t2, etc.
+// 3n equations, 6+n unknowns (all Ps and Vs are 3d vectors)
+pr + vr*t1 = p1 + v1*t1
+pr + vr*t2 = p2 + v2*t2
+pr + vr*t3 = p3 + v3*t3
+...
+
+=>
+
+(vr - v1)*t1 = p1 - pr
+(vr - v2)*t2 = p2 - pr
+(vr - v3)*t3 = p3 - pr
+...
+
+// Subtract to eliminate pr, then vr
+(vr - v1)*t1 - (vr - v2)*t2 = p1 - p2
+vr*(t1 - t2) - v1*t1 + v2*t2 = p1 - p2
+
+vr*(t1 - t2) = (p1 + v1*t1) - (p2 + v2*t2)
+vr*(t3 - t4) = (p3 + v3*t3) - (p4 + v4*t4)
+=>
+((p1 + v1*t1) - (p2 + v2*t2))/(t1 - t2) = ((p3 + v3*t3) - (p4 + v4*t4))/(t3 - t4)
+
+// Can eliminate t1 this way by combining with another combination of four equations (or using the components of each p/v vector)
+(p3 - p4 + (v3-v1)*t3 - (v4-v1)*t4)*t1 = (p1 - p2 - v2*t2)*(t3 - t4) + ((p3 + v3*t3) - (p4 + v4*t4))*t2
+
+
+
+// Or instead eliminate t1 by using vector components and go from there
+t1 = -(p1 - pr)/(v1 - vr)
+(p1x - prx)/(v1x - vrx) = (p1y - pry)/(v1y - vry) // also = (p1z - prz)/(v1z - vrz)
+(p1x - prx)*(v1y - vry) = (p1y - pry)*(v1x - vrx)
+vrx = v1x - (p1x - prx)*(v1y - vry)/(p1y - pry)
+
+v1x - (p1x - prx)*(v1y - vry)/(p1y - pry) = v2x - (p2x - prx)*(v2y - vry)/(p2y - pry)
+(p1x - prx)*(p2y - pry)*(v1y - vry) - (p2x - prx)*(p1y - pry)*(v2y - vry) = (v1x - v2x)*(p1y - pry)*(p2y - pry)
+
+(p2x - prx)*(p1y - pry)*vry - (p1x - prx)*(p2y - pry)*vry + (p1x - prx)*(p2y - pry)*v1y - (p2x - prx)*(p1y - pry)*v2y = (v1x - v2x)*(p1y - pry)*(p2y - pry)
+vry = ((v1x - v2x)*(p1y - pry)*(p2y - pry) + (p2x - prx)*(p1y - pry)*v2y - (p1x - prx)*(p2y - pry)*v1y)/((p2x - prx)*(p1y - pry) - (p1x - prx)*(p2y - pry))
+
+
+
+// New idea: change all Ps and Vs to be from the first hailstone's perspective, such that
+p1' = (0,0,0)		v1' = (0,0,0)
+p2' = p2 - p1		v2' = v2 - v1
+p3' = p3 - p1		v3' = v3 - v1
+...
+
+// In this POV, the thrown rock must be at the origin when it hits the first hailstone at time t1
+vr' = vr - v1
+pr' = -vr' * t1		// since pr' + vr' * t1 = (0,0,0)
+
+// All Ps and Vs are the accent versions from here on
+(vr - v2)*t2 = p2 + vr * t1
+vr*(t2 - t1) = p2 + v2 * t2
+vr = (p2 + v2*t2)/(t2 - t1)
+
+(p2 + v2*t2)/(t2 - t1) = (p3 + v3*t3)/(t3 - t1)
+(p2 + v2*t2)*(t3 - t1) = (p3 + v3*t3)*(t2 - t1)
+(p2 + v2*t2)*t3 - (p2 + v2*t2)*t1 = (p3 + v3*t3)*t2 - (p3 + v3*t3)*t1
+t1 = ((p3 + v3*t3)*t2 - (p2 + v2*t2)*t3)/((p3 + v3*t3) - (p2 + v2*t2))
+
+// Assign names to positions at which rock hits hailstones
+pi2 = p2 + v2*t2
+pi3 = p3 + v3*t3
+t1 = (pi3*t2 - pi2*t3)/(pi3 - pi2)
+
+(pi3x*t2 - pi2x*t3)/(pi3x - pi2x) = (pi3y*t2 - pi2y*t3)/(pi3y - pi2y)
+(pi3x*t2 - pi2x*t3)*(pi3y - pi2y) = (pi3y*t2 - pi2y*t3)*(pi3x - pi2x)
+pi3x*(pi3y - pi2y)*t2 - pi2x*(pi3y - pi2y)*t3 = pi3y*(pi3x - pi2x)*t2 - pi2y*(pi3x - pi2x)*t3
+pi3x*pi3y*t2 - pi3x*pi2y*t2 - pi2x*pi3y*t3 + pi2x*pi2y*t3 = pi3y*pi3x*t2 - pi3y*pi2x*t2 - pi2y*pi3x*t2 + pi2y*pi2x*t3
+
+
+
+// Finding the three t's using Newton's method: https://en.wikipedia.org/wiki/Newton%27s_method#Systems_of_equations
+
+// Difference of equations for vr for hailstone 2 & 3
+// as a system of three equations (fx,fy,fz) to solve for t1,t2,t3
+f(t1,t2,t3) = (p2 + v2*t2)*(t3 - t1) - (p3 + v3*t3)*(t2 - t1) = 0
+df/dt1 = -(p2 + v2*t2) + (p3 + v3*t3)
+df/dt2 = v2*(t3 - t1) - (p3 + v3*t3)
+df/dt3 = (p2 + v2*t2) - v3*(t2 - t1)
+
+// Jacobian Jf:
+[ dfx/dt1  dfx/dt2  dfx/dt3 ]
+[ dfy/dt1  dfy/dt2  dfy/dt3 ]
+[ dfz/dt1  dfz/dt2  dfz/dt3 ]
+
+// To go from one approximation t(n) = (t1(n),t2(n),t3(n)) to the next t(n+1):
+// solve Jf(t(n)) * dt = -f(t(n)) for dt where dt = t(n+1) - t(n)
+dfx/dt1(t(n)) * dt1 + dfx/dt2(t(n)) * dt2 + dfx/dt3(t(n)) * dt3 = -fx(t(n))
+dfy/dt1(t(n)) * dt1 + dfy/dt2(t(n)) * dt2 + dfy/dt3(t(n)) * dt3 = -fy(t(n))
+dfz/dt1(t(n)) * dt1 + dfz/dt2(t(n)) * dt2 + dfz/dt3(t(n)) * dt3 = -fz(t(n))
+

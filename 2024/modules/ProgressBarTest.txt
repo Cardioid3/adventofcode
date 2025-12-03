@@ -1,0 +1,16 @@
+const numLoops = 10;
+this.progressMax('foo', numLoops);
+
+for (let i = 0; i < numLoops; i++) {
+    this.logLine(`Waiting ${i}...`);
+    this.progress('foo', i);
+    await this.wait(2000);
+    if (this.cancelling) {
+        return 'Cancelled';
+    }
+}
+
+this.progress('foo', numLoops);
+
+// client
+dayBody.append(Progress.create('foo', 'bars'));

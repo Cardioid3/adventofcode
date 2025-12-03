@@ -1,0 +1,34 @@
+@import url("/assets/_c3style.css");
+/*@import url("https://cardioid3.github.io/assets/css/style.css");*/
+
+hr {
+    margin-bottom: 0;
+}
+
+.indexLink {
+    font-weight: bold;
+}
+
+#indexDayList {
+    column-width: 12em;
+    column-count: 2;
+    padding-left: 25px;
+}
+
+#logo {
+    font-size: 90%;
+}
+
+#logo img {
+    height: 2em;
+    vertical-align: middle;
+}
+
+#logo.animated .name {
+    transition: font-size 400ms, opacity 400ms;
+}
+
+#logo.animated:not(:hover) .name {
+    font-size: 0;
+    opacity: 0;
+}

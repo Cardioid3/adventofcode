@@ -1,0 +1,16 @@
+# [Day 24 - Never Tell Me the Odds](https://adventofcode.com/2023/day/24)
+I wouldn't be surprised if there are some elegant vector manipulation methods to solve this one, instead of resorting to a whole bunch of algebra like I did.
+
+For Part 1, I implemented the naive solution of going through all ~45,000 pairs of hailstones and checking for line intersections. I expected the program to take a long time, and to need a more clever method to reduce the number of pairs checked, but surprisingly, it had an answer in basically no time.
+
+Part 2 comes down to a huge system of 900 nonlinear equations (three coordinates for each hailstone collision) with 306 unknowns: the rock's XYZ velocity and start position, and the collision time with each hailstone. Theoretically, three hailstones suffices to work out the rock's trajectory (since that's 9 equations with 9 unknowns) but the equations get [increasingly complex](part2notes.txt) each time an equation is added in to solve for the next variable.
+
+An idea I had that helped was to take advantage of [relativity](https://en.wikipedia.org/wiki/Principle_of_relativity) and frame the problem from the perspective of one arbitrary hailstone, by subtracting its position and velocity from that of the rock and all other hailstones. Since the reference hailstone (called `h1`) now stays still at the origin, the thrown rock must intersect the origin at `t1` (the collision time with `h1`). This means the rock's start position is simply its velocity times `-t1`.
+
+Using this frame of reference and considering one more hailstone `h2`, it was [easy](part2notes.txt#L56) to eliminate the rock's position and get an equation for its velocity vector in terms of `t1` and `t2`. Doing the same for a third hailstone then allowed eliminating the velocity as well, giving a system of three equations (one for each axis) that depend only on the collision times `t1`, `t2` and `t3`.
+
+I abandoned solving that system by hand after finding out that eliminating `t1` still resulted in an unwieldy quadratic equation in the other two times. I instead looked into solving them numerically using the multivariate version of [Newton's method](https://en.wikipedia.org/wiki/Newton's_method), which the final script uses. This involves making a starting guess for the three time values, and iteratively improving that guess by solving a set of linear equations using the system's partial derivatives.
+
+The algorithm works (after having fixed a few silly sign mistakes), but as may be expected from Newton's method, depends on the initial guess in whether the right solution is found. This is because the method may also gravitate towards an unwanted solution, which exists when the three times are equal (a situation that would also make the next iteration fail if not caught). If that happens, though, there are plenty of other sets of three hailstones one can select from the input.
+
+(Interestingly, while the script finds the right solution for the very first hailstone triplet on my input file, it fails to do so for any triplet in the example data. My hunch is that the small coordinate values in the example make it very likely for the algorithm to end up on a "wrong" root with equal times.)

@@ -1,0 +1,2 @@
+# AOC2023
+Code for [Advent of Code 2023](https://adventofcode.com/2023), done in C# (which I had relearned earlier that year and has been my main working language since). It is the first AOC for which I made a rudimentary GUI to run each day's code.

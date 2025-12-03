@@ -1,0 +1,54 @@
+<html lang="en">
+<head>
+    <%- include('head'); %>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="/assets/DayStyle.css" />
+    <% if (clientCSS) { %>
+    <link rel="stylesheet" href="/<%= clientCSS %>" />
+    <% } %>
+    <title>Day <%= day.number %>: <%= day.name %></title>
+</head>
+<body class="day">
+    <div class="wrapper">
+        <section>
+            <div id="title">
+                <h1><a href="https://adventofcode.com/2024/day/<%= day.number %>">Day <%= day.number %></a>: <%= day.name %></h1>
+            </div>
+            <div id="controls">
+                <input id="inputName" type="text" value="input.txt" title="Input filename" />
+                <button id="start" type="button" disabled="disabled">Run</button>
+                <button id="stop" type="button" disabled="disabled">Stop</button>
+                <span id="timer">0:00</span>
+            </div>
+            <div id="dayContainer">
+                <div id="log" class="dayCell"></div>
+                <div id="dayBody" class="dayCell <%- clientJS ? '' : 'noClient' %>">
+                    <%- clientBody ? include('../public/' + clientBody) : '' %>
+                </div>
+            </div>
+            <div id="footer">
+                <div id="navBar">
+                    <% if (prevDayNumber) { %>
+                    <a href="/<%- prevDayNumber %>">&larr; Day <%- prevDayNumber %></a> |
+                    <% } %>
+                    <a href="/index" class="indexLink">Index</a>
+                    <% if (nextDayNumber) { %>
+                    | <a href="/<%- nextDayNumber %>">Day <%- nextDayNumber %> &rarr;</a>
+                    <% } %>
+                </div>
+                <%- include('logo', { animated: true }); %>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const day = <%- JSON.stringify(day) %>;
+        const clientFiles = <%- JSON.stringify(clientFiles) %>;
+    </script>
+    <script src="/assets/DayClientHelpers.js"></script>
+    <script src="/assets/DayClientConfig.js"></script>
+    <% if (clientJS) { %>
+    <script src="/<%= clientJS %>"></script>
+    <% } %>
+</body>
+</html>

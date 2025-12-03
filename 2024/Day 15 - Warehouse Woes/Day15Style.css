@@ -1,0 +1,60 @@
+#dayBody {
+    display: flex;
+    flex-direction: column;
+}
+
+#dayBody > * {
+    margin: 0.5em;
+}
+
+#day15controls > * {
+    margin:0 0.5em;
+}
+
+#dayBody input[type=number] {
+    width: 4em;
+}
+
+#day15grid {
+    max-width: max-content;
+    overflow-y: auto;
+    background-color: #0a0a0a;
+    border: 1px solid #aaa;
+    font-family: Courier New, Courier, monospace;
+    padding: 0.5em;
+    white-space: pre;
+}
+
+#day15grid p {
+    min-height: 1em;
+    margin-bottom: 0.1em;
+}
+
+#dayBody.freePlay #day15directions {
+    display: none;
+}
+
+#dayBody:not(.freePlay) #day15dirControls {
+    display: none;
+}
+
+#directionList span {
+    display: inline-block;
+    width: 1em;
+    /*height: 1em;*/
+    padding: 0.3em;
+    margin: 0.3em;
+    border: 1px solid #aaa;
+    text-align: center;
+    color: #aaa;
+}
+
+#directionList span:nth-last-child(2) {
+    font-weight: bold;
+    font-size: 120%;
+    color: inherit;
+}
+
+#day15dirControls button {
+    margin: 0 0.2em;
+}

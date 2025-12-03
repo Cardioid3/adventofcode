@@ -1,0 +1,26 @@
+#dayBody {
+    text-align: center;
+    padding: 1%;
+}
+
+#dayBody * {
+    margin: 1%;
+    text-align: center;
+}
+
+#dayBody canvas {
+    max-width: 46%;
+    max-height: 80%;
+    border: 1px solid #aaa;
+}
+
+#dayBody .legend span span {
+    display: table-cell;
+    width: 2em;
+    height: 2em;
+    border: 1px solid #aaa;
+    vertical-align: middle;
+    font-size: 130%;
+    font-weight: bold;
+    color: #fff;
+}

@@ -1,0 +1,30 @@
+#dayBody {
+    display: flex;
+    flex-direction: column;
+}
+
+#day14controls {
+    margin: 0.5em;
+    text-align: center;
+}
+
+#day14controls > * {
+    margin: 0 0.5em;
+}
+
+#dayBody input[type=number] {
+    width: 5em;
+}
+
+#day14canvas {
+    flex: 1;
+    min-height: 50%;
+    text-align: center;
+}
+
+#dayBody canvas {
+    max-width: 95%;
+    max-height: 95%;
+    margin: 1%;
+    border: 1px solid #aaa;
+}
