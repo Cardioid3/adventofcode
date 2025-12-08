@@ -69,7 +69,6 @@ for _, value in ipairs(values) do
 	if value >= rangeStart then
 		-- In current range
 		numFresh = numFresh + 1
-	else
 	end
 end
 print('Number of fresh ingredients:', numFresh)

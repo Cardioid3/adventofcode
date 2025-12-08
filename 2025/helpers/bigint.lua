@@ -101,14 +101,11 @@ function BigInt:_toStringWithChunks()
 end
 
 function BigInt:__add(n)
-	local new = BigInt.new(n, self._chunkSize)
-	new:iadd(self)
-	return new
+	return BigInt.new(n, self._chunkSize):iadd(self)
 end
 
 function BigInt:__sub(n)
-	local new = BigInt.new(self, self._chunkSize)
-	return new:isub(n)
+	return BigInt.new(self, self._chunkSize):isub(n)
 end
 
 function BigInt:iadd(n, sub)
@@ -139,6 +136,24 @@ end
 function BigInt:isub(n)
 	-- Subtract in place
 	return self:iadd(n, true)
+end
+
+function BigInt.sum(n, ...)
+	local sum
+	if #arg == 0 and type(n) == 'table' and not n._chunkSize then
+		-- one non-BigInt table arg: sum values in table
+		sum = BigInt.new(0)
+		for _, v in ipairs(n) do
+			sum:iadd(v)
+		end
+	else
+		-- otherwise, sum all arguments
+		sum = BigInt.new(n)
+		for _, v in ipairs(arg) do
+			sum:iadd(v)
+		end
+	end
+	return sum
 end
 
 -- Tests
