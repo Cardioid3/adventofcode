@@ -6,12 +6,6 @@ My code dump for the annual coding challenge [Advent of Code](https://adventofco
 * [2023](/2023): C#
 * [2024](/2024): TypeScript
 * [2025](/2025): Lua
+* [2026](/2026): Rust
 
 As per AOC [rules](https://www.reddit.com/r/adventofcode/wiki/faqs/copyright/inputs), the input data isn't included in the repository. I try to make the solutions general and to not make assumptions from my specific input files that aren't in the problem description, though.
-
-## Unfinished puzzles
-* 2022 Day 19
-* 2024 Day 6
-* 2024 Day 17
-* 2024 Day 21
-* 2024 Day 24
